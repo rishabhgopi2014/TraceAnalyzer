@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L2 Forensic Architect | Trace Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="icon">🔍</span>
+                <h1>Forensic Architect <span class="highlight">L2</span></h1>
+            </div>
+            <p class="subtitle">Banking Transaction Trace & Analysis System</p>
+        </header>
+
+        <main>
+            <section class="search-section">
+                <div class="input-group">
+                    <input type="text" id="txnIdInput" placeholder="Enter Transaction ID (e.g., TRAD-34224)" autocomplete="off">
+                    <button id="traceBtn" onclick="traceTransaction()">
+                        <span class="btn-text">Trace Transaction</span>
+                        <div class="loader" id="btnLoader"></div>
+                    </button>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-section hidden">
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="label">Transaction ID:</span>
+                        <span class="value code" id="displayTxnId">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Status:</span>
+                        <span class="value tag" id="overallStatus">--</span>
+                    </div>
+                </div>
+
+                <div class="panel mindmap-panel">
+                    <h2>MICROSERVICE TRAFFIC FLOW</h2>
+                    <div class="mindmap-container" id="mermaidGraph">
+                        <!-- Mermaid graph renders here -->
+                    </div>
+                </div>
+
+                <div class="panel issues-panel hidden" id="issuesPanel">
+                    <h2>🚨 FORENSIC FINDINGS</h2>
+                    <ul id="issuesList">
+                        <!-- Issues injected here -->
+                    </ul>
+                </div>
+                
+                <div class="panel logs-panel">
+                    <h2>RAW EVENT LOGS</h2>
+                    <div class="logs-container" id="logsContainer">
+                        <!-- Logs injected here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

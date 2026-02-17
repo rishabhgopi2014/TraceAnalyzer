@@ -1,0 +1,22 @@
+// Transaction Trace
+digraph {
+	bgcolor=white rankdir=LR
+	node [fontname=Arial margin=0.2 shape=box style="filled,rounded"]
+	"Mobile App (v4.2)" [label="Mobile App (v4.2)
+Success" color="#155724" fillcolor="#d4edda" fontcolor="#155724" penwidth=2]
+	"Auth-Service" [label="Auth-Service
+Authorized" color="#155724" fillcolor="#d4edda" fontcolor="#155724" penwidth=2]
+	"Mobile App (v4.2)" -> "Auth-Service" [color="#6c757d"]
+	"Payment-Gateway-Orchestrator" [label="Payment-Gateway-Orchestrator
+In-Progress" color="#155724" fillcolor="#d4edda" fontcolor="#155724" penwidth=2]
+	"Auth-Service" -> "Payment-Gateway-Orchestrator" [color="#6c757d"]
+	"Message-Queue (RabbitMQ)" [label="Message-Queue (RabbitMQ)
+Pending/Enqueued" color="#856404" fillcolor="#fff3cd" fontcolor="#856404" penwidth=2]
+	"Payment-Gateway-Orchestrator" -> "Message-Queue (RabbitMQ)" [color="#6c757d"]
+	"3rd-Party-Connector" [label="3rd-Party-Connector
+HTTP 504 Gateway Timeout" color="#721c24" fillcolor="#f8d7da" fontcolor="#721c24" penwidth=2]
+	"Message-Queue (RabbitMQ)" -> "3rd-Party-Connector" [color="#6c757d"]
+	"Ledger-Service" [label="Ledger-Service
+Skipped" color="#383d41" fillcolor="#f8f9fa" fontcolor="#383d41" penwidth=2]
+	"3rd-Party-Connector" -> "Ledger-Service" [color="#6c757d"]
+}

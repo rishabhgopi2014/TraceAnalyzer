@@ -1,0 +1,35 @@
+{
+    "transaction_id": "TXN-FAIL-003",
+    "trace": [
+        {
+            "component": "Mobile App (v4.2)",
+            "status": "Success",
+            "message": "Success"
+        },
+        {
+            "component": "Auth-Service",
+            "status": "Authorized",
+            "message": "Authorized"
+        },
+        {
+            "component": "Payment-Gateway-Orchestrator",
+            "status": "In-Progress",
+            "message": "In-Progress"
+        },
+        {
+            "component": "Message-Queue (RabbitMQ)",
+            "status": "Pending",
+            "message": "Pending/Enqueued"
+        },
+        {
+            "component": "3rd-Party-Connector",
+            "status": "FAILED",
+            "message": "HTTP 504 Gateway Timeout"
+        },
+        {
+            "component": "Ledger-Service",
+            "status": "Skipped",
+            "message": "Skipped"
+        }
+    ]
+}
